@@ -1,0 +1,68 @@
+CiliTrace — Map and IP data notices
+CiliTrace 地图与地址库数据说明
+
+MAP AND GLOBE / 地图与地球
+
+Made with Natural Earth. Natural Earth vector data is in the public domain.
+Natural Earth 矢量数据属于公有领域。
+https://www.naturalearthdata.com/about/terms-of-use/
+
+Country boundaries and coastlines / 国界与海岸线
+Natural Earth Admin 0 – Countries, version 4.1.0.
+https://www.naturalearthdata.com/downloads/
+Distributed as TopoJSON by world-atlas 2.0.2, Copyright 2013-2019 Michael Bostock.
+https://github.com/topojson/world-atlas
+The ISC notice is included in world-atlas.txt and third-party.txt.
+
+The flat map uses the 1:10,000,000 outlines. CiliTrace corrects the longitude
+wrap at the antimeridian and builds local Web Mercator vector tiles. The globe
+uses the 1:110,000,000 outlines, supplemented with missing features from
+1:50,000,000, rounded to 0.001 degrees and drawn with d3-geo.
+平面地图使用 1∶1000 万数据，处理跨日期变更线的边界后生成本地墨卡托矢量切片。
+地球采用 1∶1.1 亿数据，以 1∶5000 万补充缺失要素，坐标保留三位小数，
+使用 d3-geo 做正射投影。
+
+City labels / 城市标注
+Natural Earth Populated Places 5.1.2, 1:10,000,000.
+https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/
+CiliTrace selects SCALERANK <= 6, keeps Chinese and English names with NAME
+as a fallback, and rounds label coordinates to four decimal places.
+地名取自 Natural Earth 居民点数据，保留 SCALERANK 不超过 6 的中英文名称，
+缺少翻译时使用原名，地名坐标保留四位小数。
+
+TRACE DATA / 追踪数据
+
+The local probe measures hop responses and round-trip times. Lines indicate
+hop order. IP location estimates come from the configured databases. CiliTrace
+filters missing or conflicting estimates for display. City labels do not
+determine the positions of hops.
+回应和延迟由本机探测，连线表示跳序。跳点位置取自所用 IP 库，经筛选显示。
+地图上的城市标签不参与跳点定位。
+
+OPTIONAL IP DATABASES / 可选 IP 地址库
+
+The following terms apply only when using the corresponding database.
+Databases are provided separately. Check Sources in the app to see the data
+providers and build dates recorded for a trace. Older traces may lack this
+metadata. A current database cannot establish the source of a past result.
+以下条款仅适用于相应的地址库。地址库单独提供。页面「数据来源」中可以查看
+追踪时记录的供应商和构建日期。旧记录可能没有来源信息，不能由当前配置推断。
+
+DB-IP IP to City Lite and IP to ASN Lite
+IP Geolocation by DB-IP — https://db-ip.com
+https://db-ip.com/db/lite.php
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+Keep the DB-IP link on web pages that display these results.
+使用 DB-IP Lite 结果的网页须保留指向 DB-IP 的可点击署名链接。
+
+MaxMind GeoLite2
+This product includes GeoLite Data created by MaxMind, available from https://www.maxmind.com.
+GeoLite End User License Agreement
+https://www.maxmind.com/en/geolite/eula
+Use and redistribution are subject to the applicable MaxMind terms.
+使用 MaxMind GeoLite 数据时须遵守其许可和分发条款。
+
+For commercial or custom databases, consult the provider's terms. A compatible
+MMDB file format alone does not establish a provider or license.
+商业库及自定义库请查阅数据提供方条款。MMDB 格式兼容性本身不代表供应商或许可。

@@ -1,0 +1,42 @@
+{
+  "name": "cilitrace-web",
+  "description": "Bilingual web UI for CiliTrace with live IPv4 route maps, hop latency charts and protocol comparisons.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ciliverse/cilitrace.git",
+    "directory": "web"
+  },
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5176",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5176",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "d3-geo": "^3.1.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8"
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
+    "@types/geojson-vt": "^3.2.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@types/topojson-client": "^3.1.5",
+    "@types/topojson-specification": "^1.0.5",
+    "@vitejs/plugin-react": "^6.0.4",
+    "geojson-vt": "^4.0.3",
+    "topojson-client": "^3.1.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.2.0",
+    "world-atlas": "2.0.2"
+  }
+}

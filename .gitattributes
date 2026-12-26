@@ -1,0 +1,3 @@
+* text=auto
+*.png binary
+web/src/cities.json linguist-generated=true
