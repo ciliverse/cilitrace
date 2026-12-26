@@ -132,7 +132,7 @@ export function MapPanel({ lane, configured, route, selected, onSelect, filter, 
                 ))}
               </ol>
             )}
-            <p>{t.mapHelp1}</p>
+            <p>{configured?.simulated ? t.demoNote : t.mapHelp1}</p>
             <p>{t.mapHelp2}</p>
             <p>{t.mapHelp3}</p>
             {counts.doubtful > 0 && (
@@ -159,7 +159,7 @@ export function MapPanel({ lane, configured, route, selected, onSelect, filter, 
                       {at.label} · {coords(at)}
                     </em>
                   ) : (
-                    locationNote(focused, lane.locations, lang)
+                    locationNote(focused, lane.locations, lang, lane.sources?.simulated)
                   )}
                 </span>
                 {large && (

@@ -68,6 +68,7 @@ function Details({
   const place = h?.place;
   const { country, city } = placeNames(place, lang);
   const status = h ? statusOf(h, lane.locations) : "silent";
+  const simulated = lane.sources?.simulated;
   const showRaw = !!place && !h?.private && !!(place.city || place.country);
   const siblings = route.stops.find((p) => p.ttls.includes(h?.ttl ?? -1))?.ttls;
   const delta = h && prior && avg(h) != null && avg(prior) != null ? avg(h)! - avg(prior)! : null;
@@ -76,7 +77,7 @@ function Details({
       {h && (
         <div data-kind={category(status)} className="location-note">
           <Icon name={category(status) === "doubtful" ? "alert" : "info"} />
-          <span>{locationNote(h, lane.locations, lang)}</span>
+          <span>{locationNote(h, lane.locations, lang, simulated)}</span>
         </div>
       )}
       {h?.ip && (
@@ -114,7 +115,7 @@ function Details({
           )}
           {showRaw && (
             <div>
-              <b>{t.database}</b>
+              <b>{simulated ? t.demoData : t.database}</b>
               <span>
                 {[country, city].filter(Boolean).join(" · ")}
                 {place.located && place.lat != null && place.lon != null && (
@@ -426,7 +427,7 @@ function HopListInner(props: HopListProps) {
             {lane.running && (
               <div className="waiting">
                 <i />
-                {lane.hops.length ? t.waiting : t.resolving}
+                {lane.sources?.simulated ? t.demoRunning : lane.hops.length ? t.waiting : t.resolving}
               </div>
             )}
             {!lane.running && !rows.length && (

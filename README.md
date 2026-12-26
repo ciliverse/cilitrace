@@ -1,12 +1,20 @@
 # <img src="web/src/mark.svg" alt="" width="32" height="32"> CiliTrace
 
-**简体中文** · [English](README.en.md) · [快速启动](#快速启动) · [数据来源](#地址库与底图) · [HTTP API](#http-api) · [AGPL-3.0](LICENSE)
+**简体中文** · [English](README.en.md) · [在线演示](https://cilitrace.cillian.website/?lang=zh) · [快速启动](#快速启动) · [数据来源](#地址库与底图) · [HTTP API](#http-api) · [AGPL-3.0](LICENSE)
 
 **CiliTrace 是一款在本地运行的 IPv4 路由追踪与持续监测工具。** 用 ICMP、UDP、TCP 对比同一目标的路径，点击延迟曲线上的跳点，查看对应的 IP、网络归属和估算位置。支持中英文网页和 Go 命令行。
 
 ![CiliTrace 中文界面，路径地图与逐跳延迟曲线联动](docs/route-map.png)
 
 图中使用模拟路径和文档专用地址。[查看英文 3D 地球视图](docs/globe.png)
+
+## 在线演示
+
+[打开模拟演示](https://cilitrace.cillian.website/?lang=zh)。选择「跨太平洋」查看跨日期变更线的路径，或者选择「UDP 无回应」后点击「TCP 复测」，比较两种协议的结果。
+
+演示版只在浏览器中生成路径、延迟和回应，使用文档专用地址和自治系统编号。输入的目标仅用作标签，不会发送给服务器，也不会触发 DNS 查询或真实探测。当前页面最多保留 50 条记录，刷新后恢复示例。导出文件带有模拟数据标记。
+
+在 `web/` 中安装依赖后，运行 `pnpm build:demo`，只需发布 `web/dist-demo/` 中的静态文件。演示构建不包含探测客户端，不需要 Go 服务、数据库或 API 代理。常规的 `pnpm build` 仍生成用于本地探测的 `web/dist/`。
 
 ## 快速启动
 

@@ -22,6 +22,7 @@ export function SourceLinks({
   configured?: DataSources;
 }) {
   const { t } = useLanguage();
+  if (sources.some((s) => s?.simulated)) return <span>{t.demoData}</span>;
   const unknown = sources.some((s) => !s);
   const used = providers(sources);
   const fallback = !used.size && unknown && configured && providers([configured]).size > 0;
@@ -99,6 +100,7 @@ function SourceDetails({
 }) {
   const { t } = useLanguage();
   const saved = lane && traceSources(lane);
+  const simulated = saved?.simulated || configured?.simulated;
   const same = (["city", "asn"] as const).every(
     (k) =>
       saved?.[k]?.provider === configured?.[k]?.provider && saved?.[k]?.built === configured?.[k]?.built,
@@ -142,11 +144,17 @@ function SourceDetails({
             <Icon name="pin" size={18} />
             {t.estimateData}
           </h3>
-          <p>{t.geoNote}</p>
-          {saved && <Databases value={saved} title={lane?.replay ? t.savedDb : t.sessionDb} />}
-          {lane && !saved && <p className="source-warning">{t.legacySource}</p>}
-          {configured && (!saved || !same) && <Databases value={configured} title={t.activeDb} />}
-          {!configured && !lane && <p>{t.unavailable}</p>}
+          {simulated ? (
+            <p>{t.demoSources}</p>
+          ) : (
+            <>
+              <p>{t.geoNote}</p>
+              {saved && <Databases value={saved} title={lane?.replay ? t.savedDb : t.sessionDb} />}
+              {lane && !saved && <p className="source-warning">{t.legacySource}</p>}
+              {configured && (!saved || !same) && <Databases value={configured} title={t.activeDb} />}
+              {!configured && !lane && <p>{t.unavailable}</p>}
+            </>
+          )}
         </section>
         <section>
           <h3>
@@ -165,7 +173,8 @@ function SourceDetails({
           </div>
         </section>
         <p className="source-footnote">
-          {t.localData} <Link href="/assets/licenses/data-sources.txt">{t.dataNotices}</Link>
+          {simulated ? t.demoHistory : t.localData}{" "}
+          <Link href="/assets/licenses/data-sources.txt">{t.dataNotices}</Link>
         </p>
       </div>
     </Dialog>

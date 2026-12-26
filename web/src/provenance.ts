@@ -45,6 +45,7 @@ export function traceSources(lane: Lane) {
 export function ipCredits(sources: DataSources | undefined, lang: Language) {
   const t = strings[lang];
   if (!sources) return [t.unrecorded];
+  if (sources.simulated) return [t.demoCredit];
   const used = providers([sources]);
   if (!used.size) return [t.noDatabase];
   const lines: string[] = [];

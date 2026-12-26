@@ -1,14 +1,8 @@
-import type { HistoryPage, Lane, Options, Protocol, Trace, TraceEvent } from "./types";
-import { ports, type DataSources } from "./types";
+import type { DataSources, HistoryPage, Lane, Options, Protocol, Trace, TraceEvent } from "./types";
+import { ApiError, traceRequest } from "./traceRequest";
 import { strings } from "./i18n";
 
-export class ApiError extends Error {
-  readonly english: string;
-  constructor(zh: string, en: string) {
-    super(zh);
-    this.english = en;
-  }
-}
+export { ApiError };
 
 const root = "/api/v1/traces";
 
@@ -32,25 +26,12 @@ export const deleteTrace = (id = "") => request(id ? "/" + id : "", { method: "D
 export const cancelTrace = (id: string) => request("/" + id + "/cancel", { method: "POST" });
 
 export async function createTrace(options: Options, protocol: Protocol): Promise<Lane> {
-  const { target, mode, queries, maxHops } = options;
-  const port =
-    protocol === "icmp"
-      ? undefined
-      : mode === "compare"
-        ? ports[protocol]
-        : Number(options.port) || ports[protocol];
-  const continuous = mode === "mtr";
+  const params = traceRequest(options, protocol);
+  const { target, port, continuous } = params;
   const { id, sources } = await request<{ id: string; sources?: DataSources }>("", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      target,
-      protocol,
-      port,
-      continuous,
-      queries: continuous ? 1 : Number(queries),
-      maxHops: Number(maxHops),
-    }),
+    body: JSON.stringify(params),
   });
   if (!id) throw new ApiError(strings.zh.createFailed, strings.en.createFailed);
   return {

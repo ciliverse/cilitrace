@@ -41,12 +41,12 @@ export function category(s: Status) {
   return s;
 }
 
-export function locationNote(h: Hop, locations: Locations, lang: Language = "zh") {
+export function locationNote(h: Hop, locations: Locations, lang: Language = "zh", simulated = false) {
   const { hint, fromTtl, distanceKm, budgetKm } = locations[h.ttl] ?? {};
   const t = strings[lang];
   switch (statusOf(h, locations)) {
     case "mapped":
-      return t.noteMapped;
+      return simulated ? t.demoMapped : t.noteMapped;
     case "distance": {
       if (!fromTtl || !distanceKm || !budgetKm) return t.noteDistance;
       const distance = distanceKm.toLocaleString(locales[lang]);
@@ -56,6 +56,7 @@ export function locationNote(h: Hop, locations: Locations, lang: Language = "zh"
         : `地址库位置距第 ${fromTtl} 跳约 ${distance} km，超过按最短 RTT 估算的 ${budget} km，已从地图排除。`;
     }
     case "hostname": {
+      if (simulated) return t.demoHostname;
       const site = hint === "新加坡" ? "Singapore" : hint === "东京" ? "Tokyo" : hint;
       return lang === "en"
         ? `The hostname suggests ${site || "another region"}, which conflicts with the IP database. Neither estimate is mapped.`

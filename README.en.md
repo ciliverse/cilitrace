@@ -1,12 +1,20 @@
 # <img src="web/src/mark.svg" alt="" width="32" height="32"> CiliTrace
 
-[简体中文](README.md) · **English** · [Quick start](#start-locally) · [Data sources](#data-sources-and-licenses) · [HTTP API](#local-http-api) · [AGPL-3.0](LICENSE)
+[简体中文](README.md) · **English** · [Live demo](https://cilitrace.cillian.website/?lang=en) · [Quick start](#start-locally) · [Data sources](#data-sources-and-licenses) · [HTTP API](#local-http-api) · [AGPL-3.0](LICENSE)
 
 **CiliTrace is a self-hosted IPv4 traceroute and MTR tool.** Compare ICMP, UDP and TCP routes to one destination. Select a hop on the latency chart to inspect the responding address, network and estimated location. Use the web UI or the Go CLI in English or Simplified Chinese.
 
 ![CiliTrace displaying a route on a 3D globe alongside per-hop latency and replies](docs/globe.png)
 
 The preview uses a simulated route and documentation IP addresses. [View the flat map in Chinese](docs/route-map.png)
+
+## Interactive demo
+
+[Open the demo](https://cilitrace.cillian.website/?lang=en). Choose **Pacific** to follow a route across the date line, or select **Silent UDP** and then **Try TCP** to compare replies.
+
+The browser simulates routes, replies and latency using documentation IP addresses and AS numbers. Your target stays in the page as a label. The demo sends no target to a server, performs no DNS lookup for it, and sends no probes. The page holds up to 50 traces in memory. Refreshing restores the examples. Exports identify the data as simulated.
+
+After installing dependencies in `web/`, run `pnpm build:demo` and publish only the static files in `web/dist-demo/`. This build excludes the probe client and needs no Go server, database or API proxy. The standard `pnpm build` still produces `web/dist/` for local tracing.
 
 ## Start locally
 

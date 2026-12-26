@@ -30,7 +30,17 @@ as a fallback, and rounds label coordinates to four decimal places.
 地名取自 Natural Earth 居民点数据，保留 SCALERANK 不超过 6 的中英文名称，
 缺少翻译时使用原名，地名坐标保留四位小数。
 
-TRACE DATA / 追踪数据
+DEMO / 模拟演示
+
+The static demo generates fictional routes, timings and replies in the browser.
+It uses documentation networks (RFC 5737) and AS numbers (RFC 5398). No probe,
+DNS lookup or IP database is used for the entered target. Map and globe
+credits above apply to both builds.
+静态演示在浏览器内模拟路径、延迟与回应，使用文档专用地址（RFC 5737）
+和自治系统编号（RFC 5398）。不会探测、解析或查询输入目标的地址库信息。
+以上地图与地球署名同样适用于演示版。
+
+LOCAL TRACE DATA / 本地追踪数据
 
 The local probe measures hop responses and round-trip times. Lines indicate
 hop order. IP location estimates come from the configured databases. CiliTrace

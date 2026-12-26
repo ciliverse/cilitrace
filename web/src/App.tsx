@@ -1,7 +1,9 @@
 import { useLanguage } from "./Language";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { strings, type Language } from "./i18n";
-import { ApiError, cancelTrace, createTrace, historyPage, readTrace, subscribe } from "./api";
+import { ApiError, cancelTrace, createTrace, historyPage, readTrace, subscribe } from "@trace-api";
+import { DemoBar } from "./demo/DemoBar";
+import { isDemo } from "./mode";
 import { Controls, Header } from "./Controls";
 import { copyText } from "./export";
 import { History } from "./History";
@@ -34,6 +36,7 @@ function optionsOf(lane: Lane): Options {
 }
 
 function updateUrl(...ids: string[]) {
+  if (isDemo) return;
   const url = new URL(window.location.href);
   url.searchParams.delete("trace");
   for (const id of ids) url.searchParams.append("trace", id);
@@ -112,7 +115,7 @@ export default function App() {
       setSources(page.sources);
       setOnline("online");
       if (!restore || generation !== session.current) return;
-      const explicit = new URLSearchParams(window.location.search).getAll("trace");
+      const explicit = isDemo ? [] : new URLSearchParams(window.location.search).getAll("trace");
       const ids = explicit.length ? [...new Set(explicit)].slice(0, 3) : page.traces.map((t) => t.id);
       if (ids.length) {
         const results = await Promise.allSettled(
@@ -268,6 +271,12 @@ export default function App() {
         retry={() => void refresh(!lane && !options.target)}
       />
       <main>
+        {isDemo && (
+          <DemoBar
+            running={running}
+            run={(target, protocol) => void start({ ...defaults, target, protocol })}
+          />
+        )}
         <Controls
           options={options}
           change={(v) => {
@@ -338,8 +347,16 @@ export default function App() {
                 <div className="empty-mark">
                   <Icon name="route" size={36} />
                 </div>
-                <strong>{opening ? t.starting : online === "offline" ? t.probeOffline : t.welcome}</strong>
-                <p>{online === "offline" ? t.checkBackend : t.explanation}</p>
+                <strong>
+                  {opening
+                    ? t.starting
+                    : online === "offline"
+                      ? t.probeOffline
+                      : isDemo
+                        ? t.demoWelcome
+                        : t.welcome}
+                </strong>
+                <p>{online === "offline" ? t.checkBackend : isDemo ? t.demoNote : t.explanation}</p>
                 {total > 0 && (
                   <button className="secondary" onClick={() => showHistory(true)}>
                     <Icon name="history" />

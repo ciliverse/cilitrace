@@ -1,6 +1,6 @@
 import { useLanguage } from "./Language";
 import { useEffect, useRef, useState } from "react";
-import { deleteTrace, historyPage } from "./api";
+import { deleteTrace, historyPage } from "@trace-api";
 import { Dialog } from "./Controls";
 import { SourceLinks } from "./Sources";
 import { protocolOf, timeOf, regions } from "./route";
@@ -97,6 +97,7 @@ export function History({ active, running, onOpen, onClose, onDelete, total }: P
             {t.clearAll}
           </button>
         </div>
+        {page.sources?.simulated && <p>{t.demoHistory}</p>}
         {running ? <p>{t.waitForTrace}</p> : active?.hops.length ? <p>{t.compareHint}</p> : null}
       </div>
       {error && (

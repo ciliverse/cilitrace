@@ -1,4 +1,5 @@
 import { createContext, useContext, useMemo, useState, useLayoutEffect, type ReactNode } from "react";
+import { isDemo } from "./mode";
 import { chooseLanguage, locales, strings, type Language, type Strings } from "./i18n";
 
 const storageKey = "cilitrace-language";
@@ -22,8 +23,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState(initialLanguage);
   useLayoutEffect(() => {
     document.documentElement.lang = locales[lang];
-    document.title = "CiliTrace · " + strings[lang].once;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", strings[lang].description);
+    const t = strings[lang];
+    document.title = "CiliTrace · " + (isDemo ? t.demo : t.once);
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", isDemo ? t.demoNote : t.description);
   }, [lang]);
   const value = useMemo(
     () => ({

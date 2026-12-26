@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ports, protocols, type Mode, type Options, type Protocol } from "./types";
 import { Icon } from "./ui";
+import { isDemo } from "./mode";
 import logo from "./mark.svg";
 import { useLanguage } from "./Language";
 import type { Strings } from "./i18n";
@@ -54,16 +55,18 @@ export function Header({
           ))}
         </nav>
         <div className="header-tools">
-          <span className="probe" title={t[online]} data-state={online} role="status">
-            <i />
-            {online === "online" ? (
-              t.online
-            ) : online === "connecting" ? (
-              t.connecting
-            ) : (
-              <button onClick={retry}>{t.offline}</button>
-            )}
-          </span>
+          {!isDemo && (
+            <span className="probe" title={t[online]} data-state={online} role="status">
+              <i />
+              {online === "online" ? (
+                t.online
+              ) : online === "connecting" ? (
+                t.connecting
+              ) : (
+                <button onClick={retry}>{t.offline}</button>
+              )}
+            </span>
+          )}
           <button
             type="button"
             className="language-switch"
@@ -166,6 +169,7 @@ function Settings({
           onClose();
         }}
       >
+        {isDemo && <p>{t.demoNote}</p>}
         <p>{opts.mode === "compare" ? t.compareTip : tip(t, opts.protocol)}</p>
         <label>
           {t.maxHops} <small>1–64</small>
@@ -258,6 +262,7 @@ export function Controls({
             aria-label={t.target}
             ref={input}
             placeholder={t.targetPlaceholder}
+            maxLength={isDemo ? 512 : undefined}
             type="text"
             spellCheck={false}
             autoCapitalize="off"
@@ -310,14 +315,23 @@ export function Controls({
             (!!o.port && Number(o.port) !== ports[o.protocol] && !compare)) && <i />}
         </button>
         {running ? (
-          <button type="button" className="primary stop" disabled={stopping} onClick={stop}>
+          <button
+            type="button"
+            className="primary stop"
+            disabled={stopping}
+            onClick={(event) => {
+              // A synchronous stop can turn this element back into a submit button during the click.
+              event.preventDefault();
+              stop();
+            }}
+          >
             <Icon name="stop" />
             {stopping ? t.stopping : t.stop}
           </button>
         ) : (
           <button type="submit" className="primary run" disabled={!o.target.trim()}>
             <Icon name="play" size={16} />
-            {o.mode === "mtr" ? t.startMtr : compare ? t.startCompare : t.start}
+            {o.mode === "mtr" ? t.startMtr : compare ? t.startCompare : isDemo ? t.demoStart : t.start}
           </button>
         )}
       </form>

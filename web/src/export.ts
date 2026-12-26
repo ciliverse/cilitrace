@@ -75,7 +75,8 @@ function field(value: unknown) {
 
 export function traceCsv(lane: Lane, lang: Language = "zh") {
   const t = strings[lang];
-  const credit = ipCredits(traceSources(lane), lang).join(" / ");
+  const sources = traceSources(lane);
+  const credit = ipCredits(sources, lang).join(" / ");
   const rows: unknown[][] = [
     lang === "en"
       ? [
@@ -93,8 +94,8 @@ export function traceCsv(lane: Lane, lang: Language = "zh") {
           "Avg RTT (ms)",
           "Jitter (ms)",
           "Location status",
-          "Database country",
-          "Database city",
+          sources?.simulated ? "Sample country" : "Database country",
+          sources?.simulated ? "Sample city" : "Database city",
           "Map latitude",
           "Map longitude",
           "ASN",
@@ -117,8 +118,8 @@ export function traceCsv(lane: Lane, lang: Language = "zh") {
           "平均 RTT (ms)",
           "抖动 (ms)",
           "定位状态",
-          "地址库国家",
-          "地址库城市",
+          sources?.simulated ? "模拟国家" : "地址库国家",
+          sources?.simulated ? "模拟城市" : "地址库城市",
           "地图纬度",
           "地图经度",
           "ASN",
@@ -161,7 +162,8 @@ export function traceCsv(lane: Lane, lang: Language = "zh") {
 
 function save(lane: Lane, blob: Blob, extension: string) {
   const link = document.createElement("a");
-  link.download = `cilitrace-${lane.target.replace(/[^a-z0-9._-]/gi, "_")}-${lane.protocol}-${lane.id.slice(0, 6)}.${extension}`;
+  const prefix = traceSources(lane)?.simulated ? "cilitrace-demo" : "cilitrace";
+  link.download = `${prefix}-${lane.target.replace(/[^a-z0-9._-]/gi, "_")}-${lane.protocol}-${lane.id.slice(0, 6)}.${extension}`;
   const url = URL.createObjectURL(blob);
   link.href = url;
   link.click();

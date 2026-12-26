@@ -57,7 +57,7 @@ export type Database = {
   provider: "dbip-lite" | "dbip" | "geolite2" | "geoip2" | "custom";
   built?: string;
 };
-export type DataSources = { city?: Database; asn?: Database };
+export type DataSources = { city?: Database; asn?: Database; simulated?: boolean };
 
 export type Summary = {
   target: string;
